@@ -1,0 +1,90 @@
+body {
+  font-family: 'Courier New', Courier, monospace;
+  background-color: #05050a;
+  color: #a0aec0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+  overflow-x: hidden;
+}
+
+.game-wrapper {
+  background: radial-gradient(circle at top, #0f1123 0%, #070814 100%);
+  width: 420px;
+  padding: 20px;
+  border-radius: 20px;
+  box-shadow: 0 0 40px rgba(0, 212, 255, 0.15);
+  border: 1px solid #1a203c;
+  position: relative;
+  user-select: none;
+}
+
+/* HUD Element Layouts */
+.hud-panel { text-align: center; background: rgba(0,0,0,0.4); padding: 15px; border-radius: 12px; border: 1px solid #141b30; }
+.title-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+h2 { margin: 0; font-size: 18px; color: #00d4ff; text-shadow: 0 0 10px rgba(0,212,255,0.5); }
+.engine-badge { font-size: 9px; background: #1a203c; padding: 2px 6px; border-radius: 4px; color: #4a5568; }
+
+.resource-container { 
+  padding: 20px 0; cursor: pointer; background: rgba(255,255,255,0.01); 
+  border-radius: 8px; transition: background 0.2s;
+}
+.resource-container:hover { background: rgba(0,212,255,0.03); }
+.resource-count { font-size: 38px; font-weight: bold; color: #ffffff; text-shadow: 0 0 20px rgba(255,255,255,0.2); }
+.resource-label { font-size: 11px; text-transform: uppercase; letter-spacing: 2px; color: #4a5568; margin-top: 5px; }
+
+.stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 15px; font-size: 12px; }
+.mono { font-family: monospace; color: #fff; font-weight: bold; }
+
+/* Real-Time Sparkline Chart Component */
+.graph-wrapper { margin: 15px 0; background: #030307; border: 1px solid #101524; padding: 8px; border-radius: 6px; }
+.graph-container { display: flex; align-items: flex-end; height: 35px; gap: 2px; width: 100%; overflow: hidden; }
+.graph-bar { flex: 1; background: #00d4ff; opacity: 0.7; border-top-left-radius: 1px; border-top-right-radius: 1px; min-height: 1px; transition: height 0.1s ease; }
+.graph-label { font-size: 9px; text-align: center; color: #2d3748; text-transform: uppercase; margin-top: 4px; }
+
+/* Navigation Arrays Layer */
+.matrix-tabs { display: flex; gap: 8px; margin: 15px 0; }
+.m-tab {
+  flex: 1; background: #0b0d19; border: 1px solid #1a203c; color: #718096;
+  padding: 10px; border-radius: 6px; cursor: pointer; font-weight: bold; font-family: monospace;
+}
+.m-tab.active { background: #171923; color: #00d4ff; border-color: #00d4ff; box-shadow: 0 0 10px rgba(0,212,255,0.2); }
+.tab-pane { display: none; }
+.tab-pane.active { display: block; }
+
+/* Dynamic List Flex Engine */
+.node-card {
+  background: rgba(11,13,25,0.6); border: 1px solid #1a203c; padding: 12px 16px;
+  border-radius: 8px; margin-bottom: 8px; display: flex; justify-content: space-between;
+  align-items: center; cursor: pointer; transition: all 0.2s;
+}
+.node-card:hover { border-color: #3182ce; background: #0f1225; }
+.node-card.locked { opacity: 0.3; cursor: not-allowed; border-color: #2d3748; }
+.node-card .cost-label { font-family: monospace; color: #ecc94b; font-weight: bold; }
+
+/* Technology Upgrades Matrix Layout */
+.upgrade-matrix-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.matrix-tile {
+  background: #0b0d19; border: 1px solid #2d3748; padding: 10px; border-radius: 6px;
+  cursor: pointer; font-size: 11px; display: flex; flex-direction: column; justify-content: space-between;
+}
+.matrix-tile:hover { border-color: #00d4ff; }
+.matrix-tile.purchased { background: rgba(159,122,234,0.1); border-color: #9f7aea; cursor: not-allowed; opacity: 0.6; }
+
+/* Prestige Module Screen */
+.prestige-hypercard { background: rgba(26,17,44,0.4); border: 1px solid #553c9a; padding: 20px; border-radius: 12px; text-align: center; }
+.yield-estimator { margin: 15px 0; background: #090514; padding: 15px; border-radius: 8px; font-size: 13px; }
+.shards-text { font-size: 24px; color: #b7791f; font-weight: bold; text-shadow: 0 0 10px rgba(183,121,31,0.4); }
+.collapse-trigger { background: #553c9a; color: #fff; border: none; padding: 12px; font-family: monospace; font-weight: bold; width: 100%; border-radius: 6px; cursor: pointer; }
+
+/* Active Floating Text Animation Canvas */
+.floating-particle {
+  position: absolute; pointer-events: none; color: #00d4ff; font-weight: bold;
+  font-family: monospace; font-size: 14px; animation: floatUp 0.8s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+@keyframes floatUp {
+  0% { opacity: 1; transform: translate(-50%, -50%) translateY(0) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -50%) translateY(-60px) scale(0.8); }
+}

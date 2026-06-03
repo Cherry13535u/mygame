@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Quantum Grid Incremental</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <div class="game-wrapper">
+  <!-- Top Stat HUD -->
+  <div class="hud-panel">
+    <div class="title-bar">
+      <h2>QUANTUM GRID</h2>
+      <span class="engine-badge">v3.0 INCREMENTAL</span>
+    </div>
+    
+    <div class="resource-container" id="click-zone">
+      <div class="resource-count">✨ <span id="matter">0</span></div>
+      <div class="resource-label">Quantum Energy Collected</div>
+    </div>
+    
+    <div class="stats-grid">
+      <div>MPS: <span id="mps" class="mono">0</span></div>
+      <div>Multipliers: <span id="global-mult" class="mono">1.00</span>x</div>
+    </div>
+  </div>
+
+  <!-- Dynamic Live Graph Display -->
+  <div class="graph-wrapper">
+    <div class="graph-container" id="graph-bar-container"></div>
+    <div class="graph-label">Real-time Matter Generation Velocity Index</div>
+  </div>
+
+  <!-- Tab Infrastructure -->
+  <nav class="matrix-tabs">
+    <button class="m-tab active" onclick="routeTab('nodes')">🎛️ Nodes</button>
+    <button class="m-tab" onclick="routeTab('matrix')">🌀 Matrix</button>
+    <button class="m-tab" onclick="routeTab('singularity')">⚛️ Core</button>
+  </nav>
+
+  <!-- Interactive Panels -->
+  <main class="panel-viewport">
+    <!-- NODES TAB -->
+    <div id="nodes-panel" class="tab-pane active">
+      <div id="nodes-root"></div>
+    </div>
+
+    <!-- UPGRADES TAB -->
+    <div id="matrix-panel" class="tab-pane">
+      <div id="matrix-root" class="upgrade-matrix-grid"></div>
+    </div>
+
+    <!-- PRESTIGE TAB -->
+    <div id="singularity-panel" class="tab-pane">
+      <div class="prestige-hypercard">
+        <h3>Singularity Collapse</h3>
+        <p>Compress your current network existence into a micro-singularity point.</p>
+        <div class="yield-estimator">
+          Estimated Output:<br>
+          <span id="pending-shards" class="shards-text">0</span> Quantum Shards
+        </div>
+        <button class="collapse-trigger" onclick="executeSingularity()">Initiate Dimensional Reset</button>
+      </div>
+    </div>
+  </main>
+</div>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>
